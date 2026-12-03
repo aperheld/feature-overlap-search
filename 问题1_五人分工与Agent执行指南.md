@@ -2,11 +2,11 @@
 
 组长为李程浩，组员为唐宇天、郑敦凯、古哲、刘恒星。项目交付一个从 TSV 文件读取参考对象和查询、按共同特征数返回 Top-k 的命令行工具。采用**直接扫描**和**排序索引 + 二分查找**两种实现，分别用于建立对照和减少查询时的候选比较。
 
-项目仓库为 [rootrisk/feature-overlap-search](https://github.com/rootrisk/feature-overlap-search)，默认分支是 `main`。五项任务已登记在 [GitHub Issues](https://github.com/rootrisk/feature-overlap-search/issues)，进度和验收记录以对应 Issue、PR 为准。仓库是私有的，组员接受邀请后用受邀的 GitHub 账号访问。
+项目仓库为 [rootrisk/feature-overlap-search](https://github.com/rootrisk/feature-overlap-search)，默认分支是 `main`。仓库已公开，组员和老师可直接通过链接查看。五项任务已登记在 [GitHub Issues](https://github.com/rootrisk/feature-overlap-search/issues)，进度和验收记录以对应 Issue、PR 为准。
 
 ## 如何交给 Agent
 
-有仓库访问权限后，克隆项目并在仓库目录打开 Agent。附上本文件，把下面指令中的姓名换成自己的姓名。
+有项目仓库写入权限的组员可以直接克隆；其他组员可先 Fork，将下面的克隆地址换成自己的 Fork 地址，再从 Fork 发起 PR。克隆后在仓库目录打开 Agent，附上本文件，把下面指令中的姓名换成自己的姓名。
 
 ```bash
 git clone https://github.com/rootrisk/feature-overlap-search.git
