@@ -2,30 +2,38 @@
 
 组长为李程浩，组员为唐宇天、郑敦凯、古哲、刘恒星。项目交付一个从 TSV 文件读取参考对象和查询、按共同特征数返回 Top-k 的命令行工具。采用**直接扫描**和**排序索引 + 二分查找**两种实现，分别用于建立对照和减少查询时的候选比较。
 
+项目仓库为 [rootrisk/feature-overlap-search](https://github.com/rootrisk/feature-overlap-search)，默认分支是 `main`。五项任务已登记在 [GitHub Issues](https://github.com/rootrisk/feature-overlap-search/issues)，进度和验收记录以对应 Issue、PR 为准。仓库是私有的，组员接受邀请后用受邀的 GitHub 账号访问。
+
 ## 如何交给 Agent
 
-在项目仓库目录打开 Agent，附上本文件，把下面指令中的姓名换成自己的姓名。
+有仓库访问权限后，克隆项目并在仓库目录打开 Agent。附上本文件，把下面指令中的姓名换成自己的姓名。
+
+```bash
+git clone https://github.com/rootrisk/feature-overlap-search.git
+cd feature-overlap-search
+```
 
 ```text
-我是【组员姓名】。请读取随附的《问题1_五人分工与Agent执行指南.md》，
-检查当前仓库，按指南直接完成我名下的 Issue。实现代码、执行验收并记录实际结果，
-撰写我负责的报告小节，最后给出 PR 描述和交接说明。共享接口沿用仓库约定。
+我是【组员姓名】。请读取《问题1_五人分工与Agent执行指南.md》，
+在 rootrisk/feature-overlap-search 中打开分工表里我名下的 Issue。
+检查当前分支和已有改动，按 Issue 与本指南落实代码、验收和报告小节。
+最后给出实际验收结果、PR 描述和交接说明。共享接口沿用仓库约定。
 ```
 
 ## 所有 Agent 共用的要求
 
-1. 先检查仓库现有代码、分支和未提交改动，确认自己负责的 Issue。已有实现时在原模块补齐。使用下表的建议分支，或沿用仓库中该 Issue 已有的分支。
+1. 先打开对应 Issue 查看进展，再检查仓库现有代码、分支和未提交改动。已有实现时在原模块补齐。有对应任务分支时沿用该分支，首次开发从 `main` 创建表中的建议分支。
 2. 本次只实现派给你的模块及其报告小节。若依赖的模块还没到位，按共享接口开发，用内存样例、独立用例或小规模干跑验证当前能验证的部分，记录后续联调需要的分支和命令。
 3. 报告中写清方法、结果和你负责部分的贡献。将待实测的数据标为待测，最终验收以实际运行结果为准。
-4. 完成后输出改动文件、运行命令与结果、仍待验收的事项、给审查人的 PR 描述。PR 描述包含 `Closes #实际Issue编号`，并附验收命令或结果。审查通过后合并到 `main`。下表的编号用于对应分工，以 GitHub 仓库的实际编号为准。
+4. 完成后输出改动文件、运行命令与结果、仍待验收的事项和 PR 描述。PR 以任务分支为来源、`main` 为目标，在描述中写入对应的 `Closes #编号`，例如李程浩的任务使用 `Closes #1`。按表中分工审查，通过后合并。
 
 | Issue | 负责人 | 建议分支 | 审查人 | 报告草稿 |
 | --- | --- | --- | --- | --- |
-| #1 命令行与集成 | 李程浩（组长） | `feat/cli-io` | 刘恒星 | `docs/report/01-problem.md` |
-| #2 直接扫描 | 唐宇天 | `feat/scan` | 古哲 | `docs/report/02-scan.md` |
-| #3 排序索引 | 郑敦凯 | `feat/sorted-index` | 唐宇天 | `docs/report/03-index.md` |
-| #4 正确性测试 | 古哲 | `test/search-correctness` | 李程浩 | `docs/report/04-validation.md` |
-| #5 性能实验 | 刘恒星 | `perf/search-benchmark` | 郑敦凯 | `docs/report/05-benchmarks.md` |
+| [#1 命令行与集成](https://github.com/rootrisk/feature-overlap-search/issues/1) | 李程浩（组长） | `feat/cli-io` | 刘恒星 | `docs/report/01-problem.md` |
+| [#2 直接扫描](https://github.com/rootrisk/feature-overlap-search/issues/2) | 唐宇天 | `feat/scan` | 古哲 | `docs/report/02-scan.md` |
+| [#3 排序索引](https://github.com/rootrisk/feature-overlap-search/issues/3) | 郑敦凯 | `feat/sorted-index` | 唐宇天 | `docs/report/03-index.md` |
+| [#4 正确性测试](https://github.com/rootrisk/feature-overlap-search/issues/4) | 古哲 | `test/search-correctness` | 李程浩 | `docs/report/04-validation.md` |
+| [#5 性能实验](https://github.com/rootrisk/feature-overlap-search/issues/5) | 刘恒星 | `perf/search-benchmark` | 郑敦凯 | `docs/report/05-benchmarks.md` |
 
 ## 共享接口
 
