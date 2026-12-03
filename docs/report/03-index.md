@@ -60,12 +60,26 @@ python main.py search --db examples/reference.tsv --query examples/queries.tsv -
 diff -u examples/expected.tsv index-results.tsv
 ```
 
-4. 小规模干跑：合成 10,000 个参考对象（共 73,860 条投稿）和 200 条查询，与朴素扫描结果一致；本机一次运行中 `build` 约 0.07 秒，整批索引查询约 0.52 秒，朴素扫描约 1.17 秒。该数据为合成样例，不作为正式实验结论。
+4. 课程数据全量对拍：`01_search/medium_10k`（10,000 个参考对象、200 条查询）和 `01_search/large_100k`（100,000 个参考对象、500 条查询）在 `k=4` 下与朴素扫描逐条一致，分别得到 800 行和 2,000 行匹配记录。用同一个 CLI 在两套数据上运行 `--algo index`，输出与模块内直接调用完全一致。
+
+```bash
+python main.py search --db 01_search/medium_10k/reference.tsv --query 01_search/medium_10k/queries.tsv --algo index --k 4 --out medium-results.tsv
+python main.py search --db 01_search/large_100k/reference.tsv --query 01_search/large_100k/queries.tsv --algo index --k 4 --out large-results.tsv
+```
+
+本机参考计时（读入不计入构建和查询，含解释器实际开销）：
+
+| 数据 | 构建 | 整批查询（索引） | 整批查询（朴素扫描） | 峰值内存（索引） |
+| --- | --- | --- | --- | --- |
+| `medium_10k` | 1.04 s | 0.05 s | 1.92 s | 99 MB |
+| `large_100k` | 16.07 s | 0.67 s | 40.98 s | 1146 MB |
+
+两套数据中单个特征的最长倒排区间分别只有 16 和 30 条记录，查询成本主要由 $q$ 次二分和候选排序构成。内存数字包含载入的参考数据，未单独扣除基线；正式的性能与内存基准由 Issue #5 在通过全量对拍的版本上运行。
 
 待测事项：
 
-- `student_data/01_search/medium_10k` 和 `large_100k` 的正式对拍与耗时、内存数据尚未取得课程数据包，需在数据就位后用 Issue #4 的 `tests/compare_results.py` 和 Issue #5 的基准脚本补测。
-- 与唐宇天的 `feat/scan` 分支合并后，需要在同一检出中运行两种算法完成全量对拍。
+- 与唐宇天的 `feat/scan` 分支合并后，需在古哲的 `tests/compare_results.py` 下再跑一次两套数据的全量对拍。
+- 正式实验数据（多轮计时、独立内存采样、结果文件）由 Issue #5 记录，本小节只保留正确性验收与一组本地对照计时。
 
 ## 答辩提纲（1 分 45 秒）
 
